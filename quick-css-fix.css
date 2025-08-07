@@ -1,0 +1,55 @@
+/* Quick CSS Fix - Copy paste ye code apni theme ke CSS file mein */
+
+/* Main solution - Navigation ko center karne ke liye */
+.site-header .header-wrapper,
+.header .header-wrapper,
+.page-header .header-wrapper {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  position: relative !important;
+}
+
+.site-header .header-navigation,
+.header .header-navigation,
+.page-header .header-navigation,
+.site-header nav,
+.header nav,
+.page-header nav {
+  position: absolute !important;
+  left: 50% !important;
+  transform: translateX(-50%) !important;
+  z-index: 1 !important;
+}
+
+.site-header .header-logo,
+.site-header .header-actions,
+.header .header-logo,
+.header .header-actions,
+.page-header .header-logo,
+.page-header .header-actions {
+  z-index: 2 !important;
+  flex: 0 0 auto !important;
+}
+
+/* Mobile responsive */
+@media (max-width: 768px) {
+  .site-header .header-wrapper,
+  .header .header-wrapper,
+  .page-header .header-wrapper {
+    flex-direction: column !important;
+    gap: 1rem !important;
+  }
+  
+  .site-header .header-navigation,
+  .header .header-navigation,
+  .page-header .header-navigation,
+  .site-header nav,
+  .header nav,
+  .page-header nav {
+    position: static !important;
+    transform: none !important;
+    width: 100% !important;
+    text-align: center !important;
+  }
+}

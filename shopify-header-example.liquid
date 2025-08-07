@@ -1,0 +1,43 @@
+<!-- Current typical Shopify header structure -->
+<header class="site-header">
+  <div class="header-wrapper">
+    <!-- Logo on the left -->
+    <div class="header-logo">
+      <a href="{{ shop.url }}" class="logo-link">
+        {% if section.settings.logo %}
+          <img src="{{ section.settings.logo | img_url: '200x' }}" alt="{{ shop.name }}" class="logo-image">
+        {% else %}
+          <span class="logo-text">{{ shop.name }}</span>
+        {% endif %}
+      </a>
+    </div>
+
+    <!-- Navigation currently on left side after logo -->
+    <nav class="header-navigation">
+      <ul class="nav-list">
+        {% for link in linklists.main-menu.links %}
+          <li class="nav-item">
+            <a href="{{ link.url }}" class="nav-link">{{ link.title }}</a>
+            {% if link.links != blank %}
+              <ul class="dropdown-menu">
+                {% for child_link in link.links %}
+                  <li class="dropdown-item">
+                    <a href="{{ child_link.url }}" class="dropdown-link">{{ child_link.title }}</a>
+                  </li>
+                {% endfor %}
+              </ul>
+            {% endif %}
+          </li>
+        {% endfor %}
+      </ul>
+    </nav>
+
+    <!-- Right side elements (cart, account, etc.) -->
+    <div class="header-actions">
+      <a href="/account" class="account-link">Account</a>
+      <a href="/cart" class="cart-link">
+        Cart ({{ cart.item_count }})
+      </a>
+    </div>
+  </div>
+</header>
